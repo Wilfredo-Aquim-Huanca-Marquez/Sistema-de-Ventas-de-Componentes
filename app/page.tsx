@@ -29,7 +29,7 @@ export default function LoginPage() {
 
       // Redireccionar por rol
       if (data.rol === "admin") {
-        router.push("/admin/reportes");
+        router.push("/admin/stock");
         return;
       }
 

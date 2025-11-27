@@ -90,20 +90,19 @@ export default function ProductosPage() {
   //   ABRIR EDITAR
   // ============================
   const abrirEditar = (p: Producto) => {
-  setModal("editar");
-  setProductoEdit(p);
+    setModal("editar");
+    setProductoEdit(p);
 
-  setForm({
-    nombre: p.nombre ?? "",
-    categoria: p.categoria ?? "",
-    precio_venta: p.precio_venta?.toString() ?? "",
-    precio_compra: p.precio_compra?.toString() ?? "",
-    stock: p.stock?.toString() ?? "",
-    stock_minimo: p.stock_minimo?.toString() ?? "",
-    proveedor: p.proveedor ?? "",
-  });
-};
-
+    setForm({
+      nombre: p.nombre ?? "",
+      categoria: p.categoria ?? "",
+      precio_venta: p.precio_venta?.toString() ?? "",
+      precio_compra: p.precio_compra?.toString() ?? "",
+      stock: p.stock?.toString() ?? "",
+      stock_minimo: p.stock_minimo?.toString() ?? "",
+      proveedor: p.proveedor ?? "",
+    });
+  };
 
   // ============================
   //   GUARDAR (POST / PUT)
@@ -183,14 +182,14 @@ export default function ProductosPage() {
             </svg>
           </div>
           <div>
-            <h1 className="text-lg font-semibold">OmegaPC’s - Administrador</h1>
-            <p className="text-sm">Panel de Control</p>
+            <h1 className="text-lg font-medium text-black">OmegaPC’s - Administrador</h1>
+            <p className="text-sm text-black">Panel de Control</p>
           </div>
         </div>
 
         <button
           onClick={handleLogout}
-          className="flex items-center gap-2 bg-white border px-4 py-2 rounded-lg hover:bg-gray-100 transition"
+          className="flex items-center gap-2 bg-white border px-4 py-2 rounded-lg hover:bg-gray-100 transition text-black"
         >
           Cerrar Sesión
         </button>
@@ -199,7 +198,6 @@ export default function ProductosPage() {
       {/* NAV */}
       <nav className="flex gap-4 px-8 py-3 bg-gray-50 border-b border-gray-200">
         {[
-          { label: "Reportes", path: "reportes" },
           { label: "Stock", path: "stock" },
           { label: "Productos", path: "productos" },
           { label: "Clientes", path: "clientes" },
@@ -208,7 +206,7 @@ export default function ProductosPage() {
           <button
             key={tab.path}
             onClick={() => goTo(tab.path)}
-            className={`px-4 py-2 rounded-full text-sm font-semibold ${
+            className={`px-4 py-2 rounded-full text-sm font-medium ${
               tab.path === "productos"
                 ? "bg-white shadow-sm text-black"
                 : "text-black hover:bg-gray-200"
@@ -223,8 +221,8 @@ export default function ProductosPage() {
       <main className="p-8">
         <div className="flex justify-between items-center mb-6">
           <div>
-            <h2 className="text-2xl font-semibold">Gestión de Productos</h2>
-            <p className="text-sm">Total: {productos.length} productos</p>
+            <h2 className="text-2xl font-medium text-black">Gestión de Productos</h2>
+            <p className="text-sm text-black">Total: {productos.length} productos</p>
           </div>
 
           <button
@@ -240,9 +238,9 @@ export default function ProductosPage() {
           {productos.map((p) => (
             <div key={p.id} className="bg-white p-5 rounded-2xl shadow flex justify-between items-center">
               <div>
-                <h3 className="font-semibold text-lg">{p.nombre}</h3>
-                <p className="text-sm">{p.categoria}</p>
-                <p className="text-sm mt-1">
+                <h3 className="font-medium text-lg text-black">{p.nombre}</h3>
+                <p className="text-sm text-black">{p.categoria}</p>
+                <p className="text-sm mt-1 text-black">
                   Precio: {p.precio_venta} Bs · Costo: {p.precio_compra} Bs · Stock: {p.stock}
                 </p>
               </div>
@@ -250,7 +248,7 @@ export default function ProductosPage() {
               <div className="flex gap-3">
                 <button
                   onClick={() => abrirEditar(p)}
-                  className="border px-3 py-1 rounded-lg hover:bg-gray-100"
+                  className="border px-3 py-1 rounded-lg hover:bg-gray-100 text-black"
                 >
                   Editar
                 </button>
@@ -272,11 +270,9 @@ export default function ProductosPage() {
           <div className="bg-white p-6 rounded-xl w-[650px] shadow-xl text-black">
 
             <div className="flex justify-between items-start mb-4">
-              <div>
-                <h3 className="text-xl font-semibold">
-                  {modal === "nuevo" ? "Agregar Nuevo Producto" : "Editar Producto"}
-                </h3>
-              </div>
+              <h3 className="text-xl font-medium text-black">
+                {modal === "nuevo" ? "Agregar Nuevo Producto" : "Editar Producto"}
+              </h3>
 
               <button onClick={() => setModal(null)}>✕</button>
             </div>
@@ -293,9 +289,9 @@ export default function ProductosPage() {
                 { label: "Stock Mínimo", key: "stock_minimo" },
               ].map((input) => (
                 <div key={input.key}>
-                  <label className="text-sm font-semibold">{input.label}</label>
+                  <label className="text-sm font-medium text-black">{input.label}</label>
                   <input
-                    className="w-full border rounded-md p-2 mt-1"
+                    className="w-full border rounded-md p-2 mt-1 text-black"
                     value={(form as any)[input.key]}
                     onChange={(e) =>
                       setForm({ ...form, [input.key]: e.target.value })
@@ -306,10 +302,10 @@ export default function ProductosPage() {
 
               {/* SELECT PROVEEDOR */}
               <div className="col-span-2">
-                <label className="text-sm font-semibold">Proveedor</label>
+                <label className="text-sm font-medium text-black">Proveedor</label>
 
                 <select
-                  className="w-full border rounded-md p-2 mt-1"
+                  className="w-full border rounded-md p-2 mt-1 text-black"
                   value={form.proveedor}
                   onChange={(e) =>
                     setForm({ ...form, proveedor: e.target.value })
@@ -330,7 +326,7 @@ export default function ProductosPage() {
             <div className="flex justify-end gap-3 mt-6">
               <button
                 onClick={() => setModal(null)}
-                className="px-5 py-2 border rounded-lg hover:bg-gray-100"
+                className="px-5 py-2 border rounded-lg hover:bg-gray-100 text-black"
               >
                 Cancelar
               </button>

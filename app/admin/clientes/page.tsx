@@ -165,23 +165,43 @@ const handleGuardarCliente = async () => {
       )}
 
       {/* HEADER */}
-      <header className="flex items-center justify-between px-8 py-4 bg-white shadow-sm">
-        <div>
-          <h1 className="text-lg font-semibold text-black">OmegaPC’s - Administrador</h1>
-          <p className="text-sm text-black">Panel de Control</p>
-        </div>
+<header className="flex items-center justify-between px-8 py-4 bg-white shadow-sm">
+  <div className="flex items-center gap-3">
+    <div className="bg-purple-600 p-2 rounded-lg">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        className="w-6 h-6 text-white"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+      >
+        <path
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth={2}
+          d="M12 11c0-1.657 1.343-3 3-3h2a3 3 0 013 3v6a3 3 0 01-3 3h-2a3 3 0 01-3-3v-6zM6 9h.01M6 13h.01M6 17h.01M4 6h16M4 20h16"
+        />
+      </svg>
+    </div>
 
-        <button
-          onClick={handleLogout}
-          className="flex items-center gap-2 bg-white border border-black px-4 py-2 rounded-lg hover:bg-gray-100 transition text-black"
-        >
-          Cerrar Sesión
-        </button>
-      </header>
+    <div>
+      <h1 className="text-lg font-medium text-black">OmegaPC’s - Administrador</h1>
+      <p className="text-sm text-black">Panel de Control</p>
+    </div>
+  </div>
+
+  <button
+    onClick={handleLogout}
+    className="flex items-center gap-2 bg-white border border-black px-4 py-2 rounded-lg hover:bg-gray-100 transition text-black"
+  >
+    Cerrar Sesión
+  </button>
+</header>
+
 
       {/* NAV */}
       <nav className="flex gap-4 px-8 py-3 bg-gray-50 border-b border-gray-300">
-        {["reportes", "stock", "productos", "clientes", "proveedores"].map((tab) => (
+        {["stock", "productos", "clientes", "proveedores"].map((tab) => (
           <button
             key={tab}
             onClick={() => goTo(tab)}

@@ -43,7 +43,6 @@ export default function ReportesPage() {
       {/* Nav Tabs */}
       <nav className="flex gap-4 px-8 py-3 bg-gray-50 border-b border-gray-200">
         {[
-          { label: "Reportes", path: "reportes" },
           { label: "Stock", path: "stock" },
           { label: "Productos", path: "productos" },
           { label: "Clientes", path: "clientes" },
